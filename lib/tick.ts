@@ -5,7 +5,7 @@ import { AlpacaBroker, Broker } from "./alpaca";
 import { GeminiLLM, LLM } from "./llm";
 import { GmailMailer, Mailer, flushOutbox } from "./gmail";
 import { expireConfigs, loadConfig } from "./configstore";
-import { getCalendar, reconcile, runEntries, runExits } from "./trader";
+import { reconcile, runEntries, runExits, type Snap } from "./trader";
 import { ingestAll } from "./ingest";
 import { classifyPending } from "./signals";
 import { pollInbox } from "./inbox";
@@ -41,7 +41,7 @@ export async function tick(deps: Deps = {}): Promise<{ status: number; detail: a
     const mailer = deps.mailer !== undefined ? deps.mailer : process.env.GOOGLE_REFRESH_TOKEN && process.env.GMAIL_ADDRESS ? new GmailMailer() : null;
     await step("expire_config", expireConfigs);
     let cfg = await loadConfig();
-    let snap;
+    let snap: Snap;
     try { snap = await reconcile(broker, cfg); } catch (e: any) { throw new Error("reconcile failed: " + redact(e.message)); }
     const open = isOpenNow(snap.cal, snap.now);
     detail.market_open = open;
