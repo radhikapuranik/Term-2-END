@@ -63,7 +63,7 @@ export function buildReply(o: { from: string; changes: Partial<Cfg>; clamped: { 
 }
 
 /** Poll Karthik's mail. Dedupe ONLY by gmail message id in emails_in. Never mark read / archive / reply to anyone else. */
-export async function pollInbox(mailer: Mailer, llm: LLM, now = DateTime.now().setZone(ET)) {
+export async function pollInbox(mailer: Mailer, llm: LLM, now: DateTime = DateTime.now().setZone(ET) as DateTime) {
   const ids = await mailer.listIds(INBOX_QUERY);
   const stats = { handled: 0, ignored: 0, errors: 0 };
   const known = new Map((await q<any>("select gmail_message_id, status, attempts from emails_in where gmail_message_id = any($1::text[])", [ids])).map((r) => [r.gmail_message_id, r]));

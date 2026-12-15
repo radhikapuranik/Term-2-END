@@ -44,7 +44,7 @@ async function karthikView(c: any) {
   const cfgLog = await q<any>("select version, effective_at, source_email_id, diff, note, expires_at from config_versions order by version desc limit 30");
   const emailsIn = await q<any>("select id, from_addr, subject, status, received_at, config_version, result, left(body, 300) body from emails_in order by id desc limit 40");
   const emailsOut = await q<any>("select id, kind, to_addr, subject, status, attempts, created_at, sent_at, error from emails_out order by id desc limit 40");
-  const cost = await q<any>("select (at at time zone 'America/New_York')::date::text day, count(*)::int calls, sum(in_tokens)::int in_tokens, sum(out_tokens)::int out_tokens, sum(cost_usd) usd from llm_calls group by 1 order by 1 desc limit 10");
+  const cost = await q<any>("select (at at time zone 'America/New_York')::date::text as day, count(*)::int calls, sum(in_tokens)::int in_tokens, sum(out_tokens)::int out_tokens, sum(cost_usd) usd from llm_calls group by 1 order by 1 desc limit 10");
   const jobs = await q<any>("select started_at, duration_ms, ok, error from job_runs order by id desc limit 12");
   const fails = await q1<any>("select count(*) filter (where not ok)::int f, count(*)::int n from job_runs where started_at > now() - interval '1 hour'");
   const reports = await q<any>("select report_date::text d, sent_at from reports order by report_date desc limit 5");

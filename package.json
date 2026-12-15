@@ -10,7 +10,8 @@
     "e2e": "playwright test",
     "migrate": "tsx scripts/migrate.ts",
     "audit": "tsx scripts/audit.ts",
-    "validate": "tsx scripts/validate-keys.ts"
+    "validate": "tsx scripts/validate-keys.ts",
+    "tick:local": "tsx scripts/tick-local.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
@@ -35,7 +36,7 @@
     "@types/react-dom": "^19.3.0",
     "dotenv": "^18.0.10",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   }
 }

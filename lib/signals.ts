@@ -66,6 +66,6 @@ async function insertSignal(a: any, r: (z.infer<typeof Item>) | null, cfgVersion
     }
   }
   await q(`insert into signals(article_id,event_key,ticker,event_type,direction,materiality,confidence,novelty,trust,score,reason,source,url,headline,published_at,decision,reject_reason,config_version,decided_at)
-    values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18, case when $16 is null then null else now() end) on conflict(article_id) do nothing`,
+    values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18, case when $16::text is null then null else now() end) on conflict(article_id) do nothing`,
     [a.id, ek, r?.ticker ?? null, r?.event_type ?? null, r?.direction ?? 0, r?.materiality ?? 0, r?.confidence ?? 0, r?.novelty ?? 0, trust, score, (r?.reason ?? "").slice(0, 300), a.source, a.url, a.headline, a.published_at, reject ? "REJECT" : null, reject, cfgVersion]);
 }

@@ -14,7 +14,8 @@ export function reportDue(cal: CalDay[], now: DateTime, timeIst: string, existin
   if (!days.length) return null;
   if (existing.size === 0) return days[days.length - 1]; // first deploy: send immediately
   const [hh, mm] = timeIst.split(":").map(Number);
-  const due = days.filter((d) => !existing.has(d) && DateTime.fromISO(d, { zone: IST }).set({ hour: hh, minute: mm }) <= now);
+  const lastDone = [...existing].sort().pop()!;
+  const due = days.filter((d) => d > lastDone && DateTime.fromISO(d, { zone: IST }).set({ hour: hh, minute: mm }) <= now);
   return due.length ? due[due.length - 1] : null;
 }
 
