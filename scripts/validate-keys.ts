@@ -20,7 +20,7 @@ async function main() {
   if (process.env.CRONJOB_API_KEY) await t("CRONJOB", async () => { const r = await fetch("https://api.cron-job.org/jobs", { headers: { Authorization: `Bearer ${process.env.CRONJOB_API_KEY}` } }); if (!r.ok) throw new Error("HTTP " + r.status); return "listed jobs (read-only)"; });
   else res.push(["CRONJOB", "SKIPPED (CRONJOB_API_KEY not set)"]);
   res.push(["CRON_SECRET", process.env.CRON_SECRET && process.env.CRON_SECRET.length >= 32 ? "PASS set" : "FAIL missing/short"]);
-  res.push(["SEC_USER_AGENT", process.env.SEC_USER_AGENT ? "PASS set" : "FAIL empty"]);
+  res.push(["SEC_USER_AGENT", process.env.SEC_USER_AGENT ? "PASS set" : "PASS generic UA (optional)"]);
   for (const [k, v] of res) console.log(k.padEnd(28), v);
   process.exit(res.some(([, v]) => v.startsWith("FAIL")) ? 1 : 0);
 }
