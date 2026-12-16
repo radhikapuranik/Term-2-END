@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { gsap, MOTION_OK, ScrollTrigger, SplitText, useGSAP } from "@/components/motion/gsap";
 import { useInteractions } from "@/components/motion/useInteractions";
 import { useReveal } from "@/components/motion/useReveal";
+import { useScrollFX } from "@/components/motion/useScrollFX";
+import { SectionRail } from "@/components/chrome/SectionRail";
 import { MobileTabs, TopBar } from "@/components/chrome/TopBar";
 import { Skel } from "@/components/ui/Primitives";
 import KarthikView from "@/components/views/KarthikView";
@@ -43,7 +45,7 @@ export default function Dashboard() {
   // welcome guide: first visit only (localStorage in try/catch), never with ?intro=0
   useEffect(() => { if (sp.get("intro") === "0") return; try { if (localStorage.getItem("al-intro-v1") !== "1") setIntro(true); } catch { setIntro(true); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useInteractions(root); useReveal(root, ready ? key : "loading");
+  useInteractions(root); useReveal(root, ready ? key : "loading"); useScrollFX(root, ready ? key : "loading");
 
   // page-load master timeline (≤1.1s) + per-view hero entrance
   useGSAP(() => {
@@ -90,6 +92,7 @@ export default function Dashboard() {
         {err && d && <div role="status" className="mt-6 text-sm text-muted">Data temporarily unavailable — retrying.</div>}
         <footer className="mt-16 pt-8 border-t border-border text-sm text-muted">Learning exercise, not investment advice. Practice money only. Paper-trading account only; no real money.</footer>
       </main>
+      {ready && <SectionRail viewKey={key} />}
       <MobileTabs tab={tab} onSelect={select} />
       {intro && <Welcome onClose={() => setIntro(false)} />}
     </div>

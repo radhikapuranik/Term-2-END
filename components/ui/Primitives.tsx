@@ -19,10 +19,11 @@ export function Section({ title, note, info, count, children }: { title: string;
     <section data-reveal className="mt-12 md:mt-16">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="display text-xl flex items-center gap-2 flex-wrap">{title}{count}<Info text={info} /></h2>
+          <h2 className="display text-xl flex items-center gap-2 flex-wrap"><span data-title>{title}</span>{count}<Info text={info} /></h2>
           {note && <p className="text-sm text-muted mt-1 max-w-3xl">{note}</p>}
         </div>
       </div>
+      <i data-prog aria-hidden className="block h-px mb-4 -mt-1 origin-left" style={{ background: "var(--accent)", opacity: 0.45 }} />
       <div className="card overflow-hidden">{children}</div>
     </section>
   );

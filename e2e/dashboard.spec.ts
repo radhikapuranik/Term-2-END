@@ -80,3 +80,17 @@ test("theme toggle switches and persists", async ({ page }) => {
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
 });
+
+test("section rail: scroll-spy, smooth jump and back-to-top", async ({ page }) => {
+  const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/dashboard?tab=karthik&intro=0");
+  const rail = page.getByRole("navigation", { name: "Sections on this page" });
+  await expect(rail).toBeVisible({ timeout: 30000 });
+  await rail.getByRole("button", { name: "Go to All trades" }).click();
+  await expect(rail.getByRole("button", { name: "Go to All trades" })).toHaveAttribute("aria-current", "location", { timeout: 8000 });
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  await rail.getByRole("button", { name: "Back to top" }).click();
+  await expect.poll(() => page.evaluate(() => scrollY), { timeout: 8000 }).toBeLessThan(5);
+  expect(errors).toEqual([]);
+});

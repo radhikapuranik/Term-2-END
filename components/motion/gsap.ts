@@ -3,10 +3,11 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, Flip, SplitText, useGSAP);
+if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Flip, SplitText, useGSAP);
 
 export { gsap, ScrollTrigger, Flip, SplitText, useGSAP };
 /** Media query under which motion is allowed. Everything else shows final states instantly. */
