@@ -44,7 +44,7 @@ export default function Dashboard() {
           <button key={k} onClick={() => go(k)} className="px-4 py-2 text-sm -mb-px border-b-2" style={{ borderColor: tab === k ? "var(--accent)" : "transparent", color: tab === k ? "var(--ink)" : "var(--mute)" }}>{l}</button>))}
       </nav>
       {err && <div className="mt-4 text-sm neg">Data temporarily unavailable — retrying.</div>}
-      {!d ? <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">{[...Array(8)].map((_, i) => <Skel key={i} />)}</div>
+      {!d || d.view !== tab ? <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">{[...Array(8)].map((_, i) => <Skel key={i} />)}</div>
         : tab === "family" ? <FamilyView d={d} setFamily={(id: string) => router.push(`/dashboard?tab=family&family=${id}`)} />
         : tab === "owner" ? <OwnerView d={d} /> : <KarthikView d={d} />}
       <footer className="mt-12 mute text-xs">Learning exercise, not investment advice. Paper-trading account only; no real money.</footer>
